@@ -144,10 +144,11 @@ story.append(bullet(
     "append and Dropbox receipt storage."))
 story.append(Spacer(1, GAP))
 story.append(bullet(
-    "<b>AI SMS Receptionist for a Clinic</b> (n8n, Zurili API, Supabase, Claude; Nov 2026): agent that "
-    "books, reschedules and cancels appointments by SMS, with timezone handling, conversation "
-    "summaries, human handoff, missed-appointment reminders and automatic API-token renewal; tested by "
-    "replaying historical patient conversations."))
+    "<b>AI SMS Receptionist for a Clinic</b> (n8n, Zurili API, Supabase, Claude; Nov \u2013 Dec 2026): "
+    "5-workflow system with an agent that books, reschedules and cancels appointments by SMS, with "
+    "timezone handling, conversation summaries, an exact-time slot-capacity check, human handoff, "
+    "missed-appointment reminders, automatic API-token renewal and email error alerts; tested by "
+    "replaying historical patient conversations and handed over with written documentation."))
 story.append(Spacer(1, GAP))
 story.append(bullet(
     "<b>MAVLIT, AI Sponsorship Matching SaaS</b> (FastAPI, PostgreSQL + pgvector, LLMs; Jul \u2013 Oct "
@@ -164,9 +165,9 @@ story.append(Spacer(1, GAP))
 story.append(bullet(
     "<b>AI Call &amp; SMS Automation System</b> (n8n, ElevenLabs, Twilio, Claude; Apr 2026): built alone "
     "for a real estate company and live in production: 5 workflows (about 77 nodes) for inbound call "
-    "routing by business hours, outbound calls from 242 local-presence numbers, a Claude SMS agent that "
-    "qualifies sellers, Calendly booking, and Claude scoring of every AI call to Google Sheets and "
-    "Salesforce."))
+    "routing by business hours, outbound calls from 242 local-presence numbers, a Claude SMS agent "
+    "that qualifies sellers, Calendly booking, and Claude scoring of every AI call to Google Sheets "
+    "and Salesforce."))
 story.append(Spacer(1, GAP))
 story.append(bullet(
     "<b>Google Sheets / Monday.com Two-Way Sync</b> (Apps Script, GraphQL): fills sheet rows from "
