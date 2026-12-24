@@ -173,11 +173,6 @@ story.append(bullet(
     "<b>Google Sheets / Monday.com Two-Way Sync</b> (Apps Script, GraphQL): fills sheet rows from "
     "Monday lead IDs and pushes edits back with GraphQL mutations, with batching, retries and a custom "
     "menu for non-technical users."))
-story.append(Spacer(1, GAP))
-story.append(bullet(
-    "<b>Earlier automations:</b> n8n lead enrichment (Jan \u2013 Feb 2026: OpenAI call, email and SMS "
-    "scripts, lead scoring, Airtable and Close.com) and a Zapier, OpusClip and ChatGPT video "
-    "repurposing pipeline (50+ test videos)."))
 
 # -------------------------------------------------------------- EDUCATION
 story += section_header("Education")
@@ -213,8 +208,8 @@ story.append(KeepTogether([
         "TensorFlow/Keras \u00b7 DenseNet121 \u00b7 Grad-CAM \u00b7 Flask \u00b7 SQLAlchemy \u00b7 MySQL "
         "\u00b7 ReportLab \u00b7 n8n"),
 ]))
-story.append(Spacer(1, 2.5))
 
+# ------------------------------------------------- DATA ANALYTICS PROJECTS
 jp_head_tbl = Table([[
     Paragraph("DATA ANALYTICS PROJECTS", section_style),
     Paragraph("<a href='https://github.com/mubashirnaeemj/Data-Analytics-Projects'>"
@@ -227,27 +222,28 @@ jp_head_tbl.setStyle(TableStyle([
     ("TOPPADDING",   (0,0), (-1,-1), 0),
     ("BOTTOMPADDING",(0,0), (-1,-1), 0),
 ]))
-jp_header = [Spacer(1, 1), jp_head_tbl,
+jp_header = [Spacer(1, 3), jp_head_tbl,
              HRFlowable(width="100%", thickness=0.6, color=RULE_CLR,
                         spaceAfter=3, spaceBefore=1)]
 
-story.append(KeepTogether(jp_header + [
-    proj_row("Retail Sales Dashboard \u2014 Power BI and Tableau", ""),
-    Paragraph(
-        "Built the same dashboard in Power BI and Tableau on 99,457 retail transactions from 10 malls "
-        "(KPI cards, Top-5 views, slicers, filters). Found that Clothing drove 45% of revenue, two "
-        "malls 40%, and Technology 23% from only 5% of transactions.",
-        proj_body_style),
-]))
+def data_project(name, tools, points):
+    return [proj_row(name, tools)] + [bullet(p) for p in points]
+
+story.append(KeepTogether(jp_header + data_project(
+    "Retail Sales Dashboard", "Power BI \u00b7 Tableau",
+    ["Built the same interactive dashboard of retail sales in both tools using 99,457 sales records from 10 malls.",
+     "Showed sales by mall, category, gender and month, plus payment methods, with key totals and filters.",
+     "<b>Key finding:</b> Clothing brought in 45% of revenue, and just two malls about 40%."])))
 story.append(Spacer(1, 2))
-story.append(KeepTogether([
-    proj_row("Python Data Projects \u2014 PS4 Games Sales Analysis and Flipkart Scraper", ""),
-    Paragraph(
-        "Cleaned and analyzed 1,034 PS4 games in pandas with 8 Matplotlib/Seaborn charts: Action "
-        "(23.0%) narrowly led Shooter (22.7%), and North America\u2013Europe sales correlated at 0.82 "
-        "versus about 0.4 for Japan. Also scraped 40 Flipkart listings with Selenium.",
-        proj_body_style),
-]))
+story.append(KeepTogether(data_project(
+    "PS4 Game Sales Analysis", "Python \u00b7 pandas \u00b7 Matplotlib \u00b7 Seaborn",
+    ["Studied sales of 1,034 games to find the best-selling genres and publishers across world regions.",
+     "Cleaned missing data and created 8 charts to show trends and comparisons.",
+     "<b>Key finding:</b> Action was the top genre (23.0% of sales) and Activision the top publisher."])))
+story.append(Spacer(1, 2))
+story.append(KeepTogether(data_project(
+    "Flipkart Product Scraper", "Python \u00b7 Selenium \u00b7 pandas \u00b7 Excel",
+    ["Automated the collection of 40 watch listings (name, price, discount) from Flipkart into Excel."])))
 
 # ----------------------------------------------------------------- SKILLS
 story += section_header("Skills")
